@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nasz kalendarz adwentowy 2026</title>
+<meta name="description" content="Rodzinny kalendarz adwentowy: Mama, Tata i Franek">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0e1a2e; --night2:#16284a; --gold:#f0c060; --gold2:#c8963a;
+    --red:#b8292f; --red2:#8e1d22; --green:#1f6247; --green2:#154532;
+    --paper:#fbf5e8; --ink:#2a2420; --muted:#7a6f63;
+    --tata:#2f6fb5; --mama:#c2477a; --franek:#2e8b57; --razem:#b07a17; --rodzice:#7a4fb0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:Nunito,system-ui,sans-serif; color:var(--paper);
+    background:radial-gradient(ellipse at 50% -10%, #23407a 0%, var(--night2) 35%, var(--night) 75%) fixed;
+    min-height:100vh; overflow-x:hidden;
+  }
+  #snow{position:fixed; inset:0; pointer-events:none; z-index:0}
+  .wrap{position:relative; z-index:1; max-width:980px; margin:0 auto; padding:28px 16px 60px}
+
+  header{text-align:center; margin-bottom:22px}
+  .lights{display:flex; justify-content:center; gap:14px; margin-bottom:10px}
+  .lights span{width:10px; height:14px; border-radius:50% 50% 45% 45%; animation:blink 2.4s infinite}
+  .lights span:nth-child(4n+1){background:#ff5a5a; animation-delay:0s}
+  .lights span:nth-child(4n+2){background:var(--gold); animation-delay:.6s}
+  .lights span:nth-child(4n+3){background:#5ad1ff; animation-delay:1.2s}
+  .lights span:nth-child(4n+4){background:#7dff9a; animation-delay:1.8s}
+  @keyframes blink{0%,100%{opacity:1; box-shadow:0 0 12px currentColor}50%{opacity:.35}}
+  h1{font-family:Fraunces,Georgia,serif; font-weight:800; font-size:clamp(2rem,7vw,3.4rem); margin:.1em 0; color:var(--gold); text-shadow:0 2px 18px rgba(240,192,96,.35)}
+  .sub{font-size:1.05rem; opacity:.9}
+  .family{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:12px}
+
+  .chip{display:inline-flex; align-items:center; gap:4px; font-weight:800; font-size:.78rem; padding:3px 10px; border-radius:999px; color:#fff; white-space:nowrap}
+  .chip.tata{background:var(--tata)} .chip.mama{background:var(--mama)} .chip.franek{background:var(--franek)}
+  .chip.razem{background:var(--razem)} .chip.rodzice{background:var(--rodzice)}
+  .chip.chore{background:#5b5b5b}
+
+  .status{margin:18px auto 0; max-width:560px; text-align:center; background:rgba(255,255,255,.07); border:1px solid rgba(240,192,96,.3); border-radius:14px; padding:12px 16px}
+  .status b{color:var(--gold)}
+  .progress{height:8px; background:rgba(255,255,255,.12); border-radius:8px; margin-top:8px; overflow:hidden}
+  .progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold2),var(--gold)); transition:width .6s}
+
+  .toolbar{display:flex; justify-content:center; gap:10px; margin:16px 0 22px; flex-wrap:wrap}
+  .btn{font:inherit; font-weight:800; border:0; cursor:pointer; border-radius:999px; padding:8px 16px; background:rgba(255,255,255,.1); color:var(--paper); border:1px solid rgba(255,255,255,.18)}
+  .btn:hover{background:rgba(255,255,255,.18)}
+  .btn.on{background:var(--gold); color:var(--night); border-color:var(--gold)}
+
+  .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; perspective:900px}
+  @media (min-width:640px){.grid{grid-template-columns:repeat(6,1fr); gap:16px}}
+  .door{position:relative; aspect-ratio:3/4; border:0; padding:0; cursor:pointer; background:transparent; font:inherit; color:inherit}
+  .door .inside{position:absolute; inset:0; border-radius:12px; background:var(--paper); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; box-shadow:inset 0 0 0 3px var(--gold2)}
+  .door .inside .emo{font-size:clamp(1.8rem,6vw,2.4rem)}
+  .door .inside .mini{font-size:.7rem; font-weight:800; color:var(--muted)}
+  .door .front{position:absolute; inset:0; border-radius:12px; transform-origin:left center; transition:transform .8s cubic-bezier(.4,.1,.2,1); backface-visibility:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 6px 16px rgba(0,0,0,.35); overflow:hidden}
+  .door.c0 .front{background:linear-gradient(160deg,var(--red),var(--red2))}
+  .door.c1 .front{background:linear-gradient(160deg,var(--green),var(--green2))}
+  .door.c2 .front{background:linear-gradient(160deg,#2a4f8f,#1b3360)}
+  .door .front::before{content:""; position:absolute; inset:6px; border:2px dashed rgba(240,192,96,.55); border-radius:8px}
+  .door .front::after{content:""; position:absolute; right:12px; top:50%; width:7px; height:7px; border-radius:50%; background:var(--gold); box-shadow:0 0 6px var(--gold)}
+  .door .num{font-family:Fraunces,Georgia,serif; font-weight:800; font-size:clamp(1.6rem,6vw,2.3rem); color:var(--gold); text-shadow:0 2px 4px rgba(0,0,0,.4)}
+  .door .wd{font-size:.68rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; opacity:.85}
+  .door.open .front{transform:rotateY(-105deg)}
+  .door.today .front{outline:3px solid var(--gold); outline-offset:3px; animation:glow 1.6s infinite alternate}
+  @keyframes glow{from{box-shadow:0 0 6px rgba(240,192,96,.4)}to{box-shadow:0 0 22px rgba(240,192,96,.95)}}
+  .door.locked .front{filter:saturate(.75) brightness(.9)}
+  .door .done-badge{position:absolute; top:6px; right:6px; background:var(--franek); color:#fff; width:22px; height:22px; border-radius:50%; font-size:.8rem; display:none; align-items:center; justify-content:center; font-weight:800; z-index:2}
+  .door.done .done-badge{display:flex}
+  .shake{animation:shake .45s}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(120px); background:var(--paper); color:var(--ink); font-weight:800; padding:10px 18px; border-radius:999px; box-shadow:0 8px 24px rgba(0,0,0,.4); transition:transform .35s; z-index:30}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+
+  dialog{border:0; padding:0; border-radius:20px; max-width:min(520px,92vw); width:100%; background:var(--paper); color:var(--ink); box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  dialog::backdrop{background:rgba(8,14,28,.7); backdrop-filter:blur(3px)}
+  .m-head{background:linear-gradient(160deg,var(--red),var(--red2)); color:var(--paper); padding:18px 20px 16px; position:relative}
+  .m-head .big{font-size:2.6rem; line-height:1}
+  .m-head h2{font-family:Fraunces,Georgia,serif; margin:6px 0 2px; font-size:1.6rem; color:var(--gold)}
+  .m-head .note{display:inline-block; margin-top:6px; background:rgba(255,255,255,.16); border-radius:999px; padding:2px 10px; font-size:.8rem; font-weight:800}
+  .m-close{position:absolute; top:10px; right:12px; background:rgba(0,0,0,.2); border:0; color:#fff; width:34px; height:34px; border-radius:50%; font-size:1.2rem; cursor:pointer}
+  .m-body{padding:16px 20px 20px}
+  .part{display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid #eadfca}
+  .part:last-child{border-bottom:0}
+  .part .who{display:flex; flex-direction:column; gap:4px; min-width:76px}
+  .part p{margin:0; line-height:1.45}
+  .part.chore p::before{content:"🧹 "; }
+  .part a{color:var(--red); font-weight:800}
+  .m-foot{display:flex; gap:10px; padding:0 20px 20px}
+  .m-foot .btn{flex:1; background:var(--green); color:#fff; border:0; padding:12px}
+  .m-foot .btn.secondary{background:#e8dcc4; color:var(--ink)}
+
+  section.info{margin-top:40px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:18px 18px 8px}
+  section.info h3{font-family:Fraunces,Georgia,serif; color:var(--gold); margin:0 0 4px; font-size:1.35rem}
+  section.info .lead{opacity:.85; margin:0 0 12px; font-size:.95rem}
+  .cards{display:grid; gap:12px; grid-template-columns:1fr; margin-bottom:12px}
+  @media (min-width:700px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:rgba(14,26,46,.6); border-radius:14px; padding:14px; border:1px solid rgba(240,192,96,.25)}
+  .card h4{margin:0 0 4px; font-size:1.02rem}
+  .card .when{color:var(--gold); font-weight:800; font-size:.85rem}
+  .card p{margin:6px 0 8px; font-size:.9rem; opacity:.9}
+  .card a{color:var(--gold); font-weight:800; font-size:.85rem}
+  .chores{list-style:none; padding:0; margin:0 0 10px; display:grid; gap:8px; grid-template-columns:1fr}
+  @media (min-width:640px){.chores{grid-template-columns:1fr 1fr}}
+  .chores li{display:flex; align-items:center; gap:8px; background:rgba(14,26,46,.6); border-radius:12px; padding:8px 12px; font-size:.92rem}
+  .chores li .d{margin-left:auto; color:var(--gold); font-weight:800; white-space:nowrap}
+  .chores li.ok{opacity:.55; text-decoration:line-through}
+  footer{text-align:center; margin-top:30px; font-size:.82rem; opacity:.6}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <div class="lights" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <h1>Nasz kalendarz adwentowy</h1>
+    <div class="sub">24 dni zadań, przygód i&nbsp;pierniczków</div>
+    <div class="family">
+      <span class="chip mama">Mama</span><span class="chip tata">Tata</span><span class="chip franek">Franek</span><span class="chip razem">Wszyscy</span><span class="chip rodzice">Rodzice</span>
+    </div>
+    <div class="status" id="status"></div>
+  </header>
+
+  <div class="toolbar">
+    <button class="btn" id="reset">↺ Zamknij okienka</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="info" id="iluminacje">
+    <h3>✨ Iluminacje w okolicy</h3>
+    <p class="lead">Informacje z listopada 2026. Godziny, dni otwarcia i ceny biletów dla dzieci sprawdźcie przed wyjazdem na stronie organizatora.</p>
+    <div class="cards">
+      <div class="card">
+        <h4>Iluminacje miejskie w Gdańsku</h4>
+        <div class="when">5 grudnia – 2 lutego</div>
+        <p>Za darmo, w całym mieście. Nasz spacer: <b>5 grudnia</b>.</p>
+        <a href="https://kaszuby24.pl/jarmark-bozonarodzeniowy-gdansk-2026-godziny-atrakcje-do-kiedy/" target="_blank" rel="noopener">Więcej informacji →</a>
+      </div>
+      <div class="card">
+        <h4>Lumina Park, Pruszcz Gdański</h4>
+        <div class="when">23 października – 14 lutego</div>
+        <p>Faktoria, ul. Zastawna (wjazd od Grunwaldzkiej). Motyw: Alicja w Krainie Czarów. Bilety online od ok. 35–39 zł, ulgowe od 32–35 zł. Wg trojmiasto.pl czynne od czwartku do niedzieli. Nasz wyjazd: <b>19 grudnia</b>.</p>
+        <a href="https://www.trojmiasto.pl/imprezy/Lumina-Park-w-Pruszczu-Gdanskim-imp604706.html" target="_blank" rel="noopener">Więcej informacji →</a>
+      </div>
+      <div class="card">
+        <h4>Park Miliona Świateł, Gdynia Kolibki</h4>
+        <div class="when">27 listopada – 31 stycznia</div>
+        <p>Bilety 49 zł, ulgowy 42 zł. Do wyboru zamiast Luminy albo dodatkowo.</p>
+        <a href="https://www.trojmiasto.pl/imprezy/" target="_blank" rel="noopener">Więcej informacji →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <h3>🧹 Sprzątanie: kto i kiedy</h3>
+    <p class="lead">Skreśla się samo, gdy dzień zostanie oznaczony jako zrobiony.</p>
+    <ul class="chores" id="chores"></ul>
+  </section>
+
+  <footer>Zrobione z miłością dla Franka · Adwent 2026 · postęp zapisuje się w tej przeglądarce</footer>
+</div>
+
+<dialog id="modal" aria-labelledby="mTitle">
+  <div class="m-head">
+    <button class="m-close" id="mClose" aria-label="Zamknij">×</button>
+    <div class="big" id="mEmo"></div>
+    <h2 id="mTitle"></h2>
+    <div id="mDate"></div>
+    <span class="note" id="mNote" hidden></span>
+  </div>
+  <div class="m-body" id="mBody"></div>
+  <div class="m-foot">
+    <button class="btn" id="mDone">✓ Zrobione!</button>
+    <button class="btn secondary" id="mClose2">Zamknij</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const YEAR = 2026;
+const WHO = {tata:'Tata', mama:'Mama', franek:'Franek', razem:'Wszyscy', rodzice:'Rodzice'};
+const PRACA = 'Mama w pracy';
+const LINK_GDA = 'https://kaszuby24.pl/jarmark-bozonarodzeniowy-gdansk-2026-godziny-atrakcje-do-kiedy/';
+const LINK_LUMINA = 'https://www.trojmiasto.pl/imprezy/Lumina-Park-w-Pruszczu-Gdanskim-imp604706.html';
+
+const DAYS = [
+ {d:1, e:'☕', note:PRACA, p:[
+   {w:['tata','franek'], t:'Start! Wieszają kalendarz i robią kakao przy samych lampkach.'},
+   {w:['mama'], t:'W przerwie wybiera 5 piosenek na rodzinną świąteczną playlistę.'}]},
+ {d:2, e:'✉️', p:[
+   {w:['franek'], t:'Rysuje list do Mikołaja.'},
+   {w:['mama'], t:'Dopisuje list pod dyktando Franka.'},
+   {w:['razem'], t:'Wieczorem smakołyk dla wszystkich.'}]},
+ {d:3, e:'🔗', note:PRACA, p:[
+   {w:['mama'], t:'W międzyczasie szuka prezentu dla Franka.'},
+   {w:['tata','franek'], t:'Kleją papierowy łańcuch na choinkę.'}]},
+ {d:4, e:'🪩', p:[
+   {w:['mama'], c:'Duży pokój', t:'Gdy Franek jest w przedszkolu, sprząta duży pokój, żeby było czysto przed choinką.'},
+   {w:['razem'], t:'Wieczorem dyskoteka z nową playlistą!'}]},
+ {d:5, e:'❄️', p:[
+   {w:['tata'], c:'Okna', t:'Myje okna, jeśli pogoda pozwoli (jak nie, to 20 grudnia).'},
+   {w:['mama','franek'], t:'W tym czasie wycinają papierowe płatki śniegu.'},
+   {w:['razem'], t:'Dekorujemy dom i okna.'},
+   {w:['franek'], t:'Czyści buty na Mikołajki.'},
+   {w:['razem'], t:'Po zmroku spacer po Gdańsku, bo tego dnia zapalają się miejskie iluminacje.', link:[LINK_GDA,'Iluminacje w Gdańsku']}]},
+ {d:6, e:'🎄', note:'Mikołajki', p:[
+   {w:['franek'], t:'Rano niespodzianka w bucie!'},
+   {w:['razem'], t:'Jedziemy po choinkę, a po powrocie ją stroimy. Przy każdej bombce ktoś opowiada miłe wspomnienie z tego roku.'}]},
+ {d:7, e:'💌', note:PRACA, p:[
+   {w:['mama'], t:'W przerwie szuka prezentu dla Taty.'},
+   {w:['tata','franek'], t:'Robią kartki świąteczne dla dziadków.'}]},
+ {d:8, e:'💛', p:[
+   {w:['mama'], c:'Korytarz', t:'Sprząta korytarz (przyda się po igłach z choinki).'},
+   {w:['rodzice'], t:'Gdy Franek zaśnie, każde mówi trzy rzeczy, za które dziękuje drugiemu w tym roku.'}]},
+ {d:9, e:'📖', p:[
+   {w:['tata'], c:'Biurko', t:'Wieczorem sprząta biurko.'},
+   {w:['mama','franek'], t:'W tym czasie czytają świąteczną książkę.'}]},
+ {d:10, e:'🧱', note:PRACA, p:[
+   {w:['mama'], t:'W przerwie wybiera świąteczną książkę albo audiobook dla Franka.'},
+   {w:['tata','franek'], t:'Budują świąteczną budowlę z klocków i wysyłają Mamie jej zdjęcie.'}]},
+ {d:11, e:'🍕', p:[
+   {w:['mama','franek'], c:'Pokój Franka', t:'Po przedszkolu sprzątają pokój Franka.'},
+   {w:['franek'], t:'Wybiera zabawkę, z której wyrósł, żeby ją komuś oddać.'},
+   {w:['razem'], t:'Nagroda: pizza i bajka!'}]},
+ {d:12, e:'🛷', note:PRACA, p:[
+   {w:['tata','franek'], t:'Dzień chłopaków: sanki (jeśli będzie śnieg), basen albo kino.'},
+   {w:['tata','franek'], t:'Na powrót Mamy przygotowują niespodziankę: rysunek i herbatę.'},
+   {w:['mama'], t:'W przerwie wybiera przepis na pierniczki i spisuje składniki.'}]},
+ {d:13, e:'🛒', note:PRACA, p:[
+   {w:['tata','franek'], t:'Kupują składniki na pierniczki z listy Mamy i robią prosty deser na jej powrót.'},
+   {w:['mama'], t:'W międzyczasie sprawdza, których prezentów jeszcze brakuje.'}]},
+ {d:14, e:'🔦', note:PRACA, p:[
+   {w:['mama'], t:'Zamawia ostatnie prezenty (sprawdzić, czy dostawa zdąży przed 23 grudnia).'},
+   {w:['tata','franek'], t:'Budują bazę z koców i czytają bajkę przy latarce.'}]},
+ {d:15, e:'📵', p:[
+   {w:['mama'], c:'Łazienka', t:'Gdy Franek jest w przedszkolu, sprząta łazienkę (albo wieczorem Tata, jeśli się zamienicie).'},
+   {w:['rodzice'], t:'Gdy Franek zaśnie, godzina bez telefonów.'}]},
+ {d:16, e:'🎲', p:[
+   {w:['razem'], t:'Dzień bez zadań: smakołyk dla wszystkich i gra planszowa.'}]},
+ {d:17, e:'🧻', note:PRACA, p:[
+   {w:['mama'], t:'W przerwie wybiera świąteczny film na piątek.'},
+   {w:['tata','franek'], t:'Robią ozdobę z rolek po papierze w prezencie dla dziadków.'}]},
+ {d:18, e:'🍿', p:[
+   {w:['razem'], t:'Wieczór filmowy z filmem wybranym przez Mamę i popcornem pod kocem.'},
+   {w:['rodzice'], t:'Gdy Franek zaśnie, pakują prezenty.'}]},
+ {d:19, e:'✨', p:[
+   {w:['tata'], c:'Samochody', t:'Sprząta samochody przed wyjazdem.'},
+   {w:['mama','franek'], t:'W tym czasie oglądają bajkę o Rudolfie.'},
+   {w:['razem'], t:'Po zmroku jedziemy do Lumina Park w Pruszczu Gdańskim!', link:[LINK_LUMINA,'Lumina Park']}]},
+ {d:20, e:'🍪', p:[
+   {w:['razem'], t:'Pieczemy i dekorujemy pierniczki, a najładniejszy wygrywa konkurs. Część pakujemy dla rodziny.'},
+   {w:['tata'], t:'Zapasowy termin na okna, jeśli 5 grudnia się nie udało.'}]},
+ {d:21, e:'🎁', note:PRACA, p:[
+   {w:['mama'], t:'W przerwie wybiera 10 najlepszych zdjęć z tego roku.'},
+   {w:['tata','franek'], t:'Pakują prezenty dla dziadków i pierniczki do pudełek, a Franek ozdabia je naklejkami.'}]},
+ {d:22, e:'🧽', p:[
+   {w:['mama'], c:'Podłogi', t:'Rano myje podłogi.'},
+   {w:['tata'], c:'Kuchnia', t:'Wieczorem sprząta kuchnię.'},
+   {w:['mama','franek'], t:'W tym czasie pakują torbę Franka na wyjazd.'},
+   {w:['razem'], t:'Na koniec smakołyk.'}]},
+ {d:23, e:'🚗', note:'Wyjazd', p:[
+   {w:['razem'], t:'Jedziemy do rodziny! Bez zadań, tylko smakołyk na drogę.'}]},
+ {d:24, e:'⭐', note:'Wigilia', p:[
+   {w:['franek'], t:'Wypatruje pierwszej gwiazdki.'},
+   {w:['razem'], t:'Wspólne zdjęcie całej trójki.'}]},
+];
+
+const ORDER = [7,15,2,20,11,24,4,18,9,1,22,13,6,17,3,23,10,14,19,5,12,21,8,16];
+const WD = ['niedz.','pon.','wt.','śr.','czw.','pt.','sob.'];
+const WD_FULL = ['niedziela','poniedziałek','wtorek','środa','czwartek','piątek','sobota'];
+
+const store = {
+  get(k, def){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; }catch(e){ return def; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let opened = new Set(store.get('adwent26-opened', []));
+let done = new Set(store.get('adwent26-done', []));
+
+function today(){ const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function dateOf(d){ return new Date(YEAR, 11, d); }
+function isUnlocked(d){ return true; }
+function daysUntil(d){ return Math.round((dateOf(d) - today()) / 86400000); }
+function dni(n){ return n === 1 ? 'dzień' : 'dni'; }
+
+const grid = document.getElementById('grid');
+function renderGrid(){
+  grid.innerHTML = '';
+  const t = today();
+  ORDER.forEach((d, i) => {
+    const day = DAYS[d-1];
+    const b = document.createElement('button');
+    const isToday = t.getTime() === dateOf(d).getTime();
+    b.className = 'door c' + (i % 3) + (opened.has(d) ? ' open' : '') + (done.has(d) ? ' done' : '') +
+                  (isToday ? ' today' : '') + (isUnlocked(d) ? '' : ' locked');
+    b.setAttribute('aria-label', 'Okienko ' + d + ' grudnia');
+    b.innerHTML = '<div class="inside"><span class="emo">' + day.e + '</span><span class="mini">' + d + ' XII</span></div>' +
+      '<div class="front"><span class="num">' + d + '</span><span class="wd">' + WD[dateOf(d).getDay()] + '</span></div>' +
+      '<span class="done-badge">✓</span>';
+    b.addEventListener('click', () => onDoor(d, b));
+    grid.appendChild(b);
+  });
+}
+
+function onDoor(d, el){
+  if(!isUnlocked(d)){
+    el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+    const n = daysUntil(d);
+    toast('Cierpliwości! To okienko otworzy się za ' + n + ' ' + dni(n) + ' 🎅');
+    return;
+  }
+  if(!opened.has(d)){
+    opened.add(d); store.set('adwent26-opened', [...opened]);
+    el.classList.add('open');
+    setTimeout(() => openModal(d), 650);
+  } else openModal(d);
+}
+
+const modal = document.getElementById('modal');
+let current = null;
+function openModal(d){
+  current = d;
+  const day = DAYS[d-1];
+  document.getElementById('mEmo').textContent = day.e;
+  document.getElementById('mTitle').textContent = d + ' grudnia';
+  document.getElementById('mDate').textContent = WD_FULL[dateOf(d).getDay()];
+  const note = document.getElementById('mNote');
+  note.hidden = !day.note; note.textContent = day.note || '';
+  const body = document.getElementById('mBody');
+  body.innerHTML = '';
+  day.p.forEach(part => {
+    const row = document.createElement('div');
+    row.className = 'part' + (part.c ? ' chore' : '');
+    const who = document.createElement('div'); who.className = 'who';
+    part.w.forEach(w => { const s = document.createElement('span'); s.className = 'chip ' + w; s.textContent = WHO[w]; who.appendChild(s); });
+    const p = document.createElement('p'); p.textContent = part.t;
+    if(part.link){ const a = document.createElement('a'); a.href = part.link[0]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = ' ' + part.link[1] + ' →'; p.appendChild(a); }
+    row.appendChild(who); row.appendChild(p); body.appendChild(row);
+  });
+  updateDoneBtn();
+  modal.showModal();
+}
+function updateDoneBtn(){
+  const btn = document.getElementById('mDone');
+  btn.textContent = done.has(current) ? '↺ Jednak niezrobione' : '✓ Zrobione!';
+}
+document.getElementById('mDone').addEventListener('click', () => {
+  if(done.has(current)) done.delete(current); else { done.add(current); toast('Brawo! Dzień ' + current + ' zaliczony ⭐'); }
+  store.set('adwent26-done', [...done]);
+  updateDoneBtn(); renderGrid(); renderStatus(); renderChores();
+  if(done.has(current)) modal.close();
+});
+['mClose','mClose2'].forEach(id => document.getElementById(id).addEventListener('click', () => modal.close()));
+modal.addEventListener('click', e => { if(e.target === modal) modal.close(); });
+
+function renderStatus(){
+  const t = today(), s = document.getElementById('status');
+  const start = dateOf(1), xmas = dateOf(24);
+  let msg;
+  if(t < start){ const n = Math.round((start - t)/86400000); msg = 'Pierwsze okienko otworzy się za <b>' + n + ' ' + dni(n) + '</b>. Już niedługo! 🎅'; }
+  else if(t <= xmas){ const n = Math.round((xmas - t)/86400000); msg = n === 0 ? '<b>Wesołych Świąt!</b> Dziś Wigilia ⭐' : 'Do Wigilii zostało <b>' + n + ' ' + dni(n) + '</b>. Dzisiaj okienko nr <b>' + t.getDate() + '</b> 🎄'; }
+  else msg = '<b>Wesołych Świąt!</b> Kalendarz na ten rok zakończony 🎁';
+  s.innerHTML = msg + '<div style="margin-top:6px;font-size:.9rem">Zrobione: <b>' + done.size + ' / 24</b></div><div class="progress"><i style="width:' + (done.size/24*100) + '%"></i></div>';
+}
+
+function renderChores(){
+  const ul = document.getElementById('chores'); ul.innerHTML = '';
+  DAYS.forEach(day => day.p.filter(p => p.c).forEach(p => {
+    const li = document.createElement('li'); if(done.has(day.d)) li.className = 'ok';
+    li.innerHTML = p.w.map(w => '<span class="chip ' + w + '">' + WHO[w] + '</span>').join('') + '<span>' + p.c + '</span><span class="d">' + day.d + ' XII</span>';
+    ul.appendChild(li);
+  }));
+}
+
+const resetBtn = document.getElementById('reset');
+let resetArmed = false, resetT;
+resetBtn.addEventListener('click', () => {
+  if(!resetArmed){
+    resetArmed = true; resetBtn.classList.add('on');
+    resetBtn.textContent = 'Na pewno? Kliknij jeszcze raz';
+    resetT = setTimeout(disarm, 4000);
+    return;
+  }
+  clearTimeout(resetT); disarm();
+  opened = new Set(); store.set('adwent26-opened', []);
+  document.querySelectorAll('.door.open').forEach(el => el.classList.remove('open'));
+  toast('Okienka zamknięte. Odhaczone zadania zostały ✓');
+});
+function disarm(){ resetArmed = false; resetBtn.classList.remove('on'); resetBtn.textContent = '↺ Zamknij okienka'; }
+
+let toastT;
+function toast(msg){ const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2600); }
+
+/* Śnieg */
+(function snow(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = document.getElementById('snow'), x = c.getContext('2d');
+  let w, h, flakes = [];
+  function size(){ w = c.width = innerWidth; h = c.height = innerHeight;
+    const n = Math.min(160, Math.round(w*h/9000));
+    flakes = Array.from({length:n}, () => ({x:Math.random()*w, y:Math.random()*h, r:Math.random()*2.4+.6, s:Math.random()*.6+.3, o:Math.random()*Math.PI*2})); }
+  function tick(){ x.clearRect(0,0,w,h); x.fillStyle = 'rgba(255,255,255,.85)';
+    flakes.forEach(f => { f.y += f.s; f.o += .01; f.x += Math.sin(f.o)*.4;
+      if(f.y > h+5){ f.y = -5; f.x = Math.random()*w; }
+      x.beginPath(); x.arc(f.x, f.y, f.r, 0, Math.PI*2); x.fill(); });
+    requestAnimationFrame(tick); }
+  addEventListener('resize', size); size(); tick();
+})();
+
+renderGrid(); renderStatus(); renderChores();
+</script>
+</body>
+</html>
